@@ -1,0 +1,68 @@
+# Webhook 告警配置示例
+# 支持钉钉、企微、飞书机器人
+# 触发条件：high-confidence-only（仅高置信度）/ any-diff（任意差异）/ specific-types（特定类型）
+
+version: "1.0.0"
+description: "接口字段口径差异 Webhook 告警配置"
+
+# Webhook 列表
+webhooks:
+  # 钉钉机器人示例
+  - url: "https://oapi.dingtalk.com/robot/send?access_token=YOUR_TOKEN_HERE"
+    triggerCondition: "high-confidence-only"
+    messageTemplate: "dingtalk"
+    enabled: true
+    timeout: 10000
+    maxRetries: 3
+    headers:
+      Content-Type: "application/json"
+
+  #企微机器人示例
+  # - url: "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=YOUR_KEY_HERE"
+  #   triggerCondition: "high-confidence-only"
+  #   messageTemplate: "wecom"
+  #   enabled: false
+  #   timeout: 10000
+  #   maxRetries: 3
+
+  # 飞书机器人示例
+  # - url: "https://open.feishu.cn/open-apis/bot/v2/hook/YOUR_HOOK_ID"
+  #   triggerCondition: "high-confidence-only"
+  #   messageTemplate: "feishu"
+  #   enabled: false
+  #   timeout: 10000
+  #   maxRetries: 3
+
+  # 通用 Webhook（用于其他支持 POST 的告警系统）
+  # - url: "https://your-webhook-endpoint.example.com/alerts"
+  #   triggerCondition: "any-diff"
+  #   messageTemplate: "generic"
+  #   enabled: false
+  #   timeout: 10000
+  #   maxRetries: 3
+
+  # 按特定差异类型触发示例
+  # - url: "https://oapi.dingtalk.com/robot/send?access_token=YOUR_TOKEN_HERE"
+  #   triggerCondition: "specific-types"
+  #   specificDiffTypes:
+  #     - "same-field-different-code"  # 编码差异
+  #     - "missing-in-system"          # 字段缺失
+  #   messageTemplate: "dingtalk"
+  #   enabled: false
+  #   timeout: 10000
+  #   maxRetries: 3
+
+# 默认配置
+defaults:
+  timeout: 10000
+  maxRetries: 3
+  enabled: true
+
+# 告警抑制规则（可选）
+# suppression:
+#   # 相同字段差异在多少分钟内不重复告警
+#   sameFieldCooldownMinutes: 60
+#   # 静默时段（cron 表达式）
+#   silentPeriods:
+#     - "0 0 22 * * *"  # 每天 22:00 - 23:00 静默
+#     - "0 0 0 * * *"    # 每天 00:00 - 01:00 静默

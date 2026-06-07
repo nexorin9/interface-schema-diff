@@ -1,0 +1,197 @@
+{
+  "resourceType": "DiagnosticReport",
+  "id": "LAB-2024-001234",
+  "status": "final",
+  "category": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+        "code": "LAB",
+        "display": "Laboratory"
+      }
+    ]
+  },
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "58410-2",
+        "display": "Complete blood count (CBC) with differential"
+      }
+    ],
+    "text": "血常规检查"
+  },
+  "subject": {
+    "reference": "Patient/P-10001",
+    "display": "张三"
+  },
+  "effectiveDateTime": "2024-06-07T10:30:00+08:00",
+  "issued": "2024-06-07T14:30:00+08:00",
+  "performer": [
+    {
+      "reference": "Organization/ORG-LAB-01",
+      "display": "检验科"
+    }
+  ],
+  "result": [
+    {
+      "reference": "Observation/OBS-001",
+      "display": "白细胞计数 (WBC)"
+    },
+    {
+      "reference": "Observation/OBS-002",
+      "display": "红细胞计数 (RBC)"
+    },
+    {
+      "reference": "Observation/OBS-003",
+      "display": "血红蛋白 (HGB)"
+    }
+  ],
+  "observation": [
+    {
+      "id": "OBS-001",
+      "status": "final",
+      "category": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+              "code": "laboratory",
+              "display": "Laboratory"
+            }
+          ]
+        }
+      ],
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "6690-2",
+            "display": "WBC"
+          }
+        ],
+        "text": "白细胞计数"
+      },
+      "subject": {
+        "reference": "Patient/P-10001"
+      },
+      "effectiveDateTime": "2024-06-07T10:30:00+08:00",
+      "issued": "2024-06-07T14:30:00+08:00",
+      "valueQuantity": {
+        "value": 7.5,
+        "unit": "×10⁹/L",
+        "system": "http://unitsofmeasure.org",
+        "code": "10*9/L"
+      },
+      "interpretation": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+              "code": "N",
+              "display": "Normal"
+            }
+          ]
+        }
+      ],
+      "referenceRange": [
+        {
+          "low": {
+            "value": 4.0,
+            "unit": "×10⁹/L"
+          },
+          "high": {
+            "value": 10.0,
+            "unit": "×10⁹/L"
+          },
+          "text": "4.0-10.0 ×10⁹/L"
+        }
+      ],
+      "performer": [
+        {
+          "reference": "Practitioner/PRACT-001",
+          "display": "李检验师"
+        }
+      ]
+    },
+    {
+      "id": "OBS-002",
+      "status": "final",
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "789-8",
+            "display": "RBC"
+          }
+        ],
+        "text": "红细胞计数"
+      },
+      "subject": {
+        "reference": "Patient/P-10001"
+      },
+      "effectiveDateTime": "2024-06-07T10:30:00+08:00",
+      "valueQuantity": {
+        "value": 4.8,
+        "unit": "×10¹²/L",
+        "system": "http://unitsofmeasure.org",
+        "code": "10*12/L"
+      },
+      "interpretation": [
+        {
+          "coding": [
+            {
+              "code": "N",
+              "display": "Normal"
+            }
+          ]
+        }
+      ],
+      "referenceRange": [
+        {
+          "text": "男: 4.3-5.8 ×10¹²/L"
+        }
+      ]
+    },
+    {
+      "id": "OBS-003",
+      "status": "final",
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "718-7",
+            "display": "HGB"
+          }
+        ],
+        "text": "血红蛋白"
+      },
+      "subject": {
+        "reference": "Patient/P-10001"
+      },
+      "effectiveDateTime": "2024-06-07T10:30:00+08:00",
+      "valueQuantity": {
+        "value": 142,
+        "unit": "g/L",
+        "system": "http://unitsofmeasure.org",
+        "code": "g/L"
+      },
+      "interpretation": [
+        {
+          "coding": [
+            {
+              "code": "N",
+              "display": "Normal"
+            }
+          ]
+        }
+      ],
+      "referenceRange": [
+        {
+          "text": "男: 130-175 g/L"
+        }
+      ]
+    }
+  ],
+  "conclusion": "血常规检查结果均在正常范围内"
+}

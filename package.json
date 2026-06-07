@@ -1,0 +1,49 @@
+{
+  "name": "interface-schema-diff",
+  "version": "1.0.0",
+  "description": "自动比对 HIS 与 LIS 等系统间接口报文字段口径差异，输出「字段口径矩阵」和可粘贴进工单的差异说明，减少信息科沟通成本。",
+  "main": "dist/index.js",
+  "bin": {
+    "interface-schema-diff": "bin/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/cli.js",
+    "dev": "ts-node src/cli/index.ts",
+    "test": "jest --coverage",
+    "lint": "eslint src/ --ext .ts",
+    "lint:fix": "eslint src/ --ext .ts --fix"
+  },
+  "keywords": [
+    "his",
+    "lis",
+    "hl7",
+    "interface",
+    "schema-diff"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/chalk": "^0.4.31",
+    "@types/commander": "^2.12.0",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^25.9.2",
+    "@types/xml2js": "^0.4.14",
+    "@typescript-eslint/eslint-plugin": "^8.60.1",
+    "@typescript-eslint/parser": "^8.60.1",
+    "eslint": "^10.4.1",
+    "jest": "^30.4.2",
+    "prettier": "^3.8.3",
+    "ts-jest": "^29.4.11",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "chalk": "^5.6.2",
+    "commander": "^15.0.0",
+    "csv-stringify": "^6.7.0",
+    "js-yaml": "^4.2.0",
+    "xml2js": "^0.6.2"
+  }
+}

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LisOrderMessage>
+  <MessageID>DEMO2025060700001</MessageID>
+  <MessageTime>2025-06-07T12:00:00</MessageTime>
+  <Patient>
+    <PatientID>P12345678</PatientID>
+    <PatientName>演示患者</PatientName>
+    <Gender>男</Gender>
+    <DateOfBirth>1985-01-15</DateOfBirth>
+  </Patient>
+  <Orders>
+    <Order>
+      <OrderID>ORD001</OrderID>
+      <OrderCode>CBC</OrderCode>
+      <OrderName>血常规检查</OrderName>
+      <SpecimenType>全血</SpecimenType>
+    </Order>
+  </Orders>
+  <Results>
+    <Result>
+      <TestCode>WBC</TestCode>
+      <TestName>白细胞计数</TestName>
+      <ResultValue>6.8</ResultValue>
+      <ResultUnit>10^9/L</ResultUnit>
+    </Result>
+    <Result>
+      <TestCode>RBC</TestCode>
+      <TestName>红细胞计数</TestName>
+      <ResultValue>4.9</ResultValue>
+      <ResultUnit>10^12/L</ResultUnit>
+    </Result>
+  </Results>
+</LisOrderMessage>

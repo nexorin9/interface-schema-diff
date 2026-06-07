@@ -1,0 +1,276 @@
+# 字段口径配置示例
+# 用于 HIS 与 LIS 系统接口字段口径对照
+
+version: "1.0.0"
+description: "HIS-LIS 接口字段口径标准配置"
+
+# 标准字段定义
+standardFields:
+  # 患者信息
+  - fieldCode: PATIENT_ID
+    fieldName: 患者ID
+    description: 患者唯一标识符
+    dataType: string
+    codingSystem: intra
+    length: 20
+    required: true
+
+  - fieldCode: PATIENT_NAME
+    fieldName: 患者姓名
+    description: 患者姓名
+    dataType: string
+    codingSystem: intra
+    length: 50
+    required: true
+
+  - fieldCode: ID_CARD_NO
+    fieldName: 身份证号
+    description: 居民身份证号码
+    dataType: string
+    codingSystem: national
+    length: 18
+
+  - fieldCode: BIRTH_DATE
+    fieldName: 出生日期
+    description: 患者出生日期
+    dataType: date
+    codingSystem: national
+
+  - fieldCode: SEX
+    fieldName: 性别
+    description: 患者性别
+    dataType: code
+    codingSystem: national
+    enumValues:
+      - "1"
+      - "2"
+      - "0"
+
+  # 检验申请信息
+  - fieldCode: ORDER_ID
+    fieldName: 检验申请单号
+    description: 检验申请唯一标识
+    dataType: string
+    codingSystem: intra
+    length: 20
+    required: true
+
+  - fieldCode: ORDER_TIME
+    fieldName: 申请时间
+    description: 检验申请开立时间
+    dataType: date
+    codingSystem: intra
+
+  - fieldCode: SPECIMEN_TYPE
+    fieldName: 标本类型
+    description: 检验标本类型
+    dataType: code
+    codingSystem: national
+    enumValues:
+      - "全血"
+      - "血清"
+      - "血浆"
+      - "尿液"
+      - "粪便"
+
+  - fieldCode: SPECIMEN_NO
+    fieldName: 标本号
+    description: 标本唯一标识
+    dataType: string
+    codingSystem: intra
+
+  # 检验结果信息
+  - fieldCode: TEST_CODE
+    fieldName: 检验项目代码
+    description:检验项目标准代码
+    dataType: code
+    codingSystem: national
+
+  - fieldCode: TEST_NAME
+    fieldName: 检验项目名称
+    description: 检验项目名称
+    dataType: string
+    codingSystem: national
+    length: 100
+
+  - fieldCode: RESULT_VALUE
+    fieldName: 检验结果值
+    description: 检验结果数值或文本
+    dataType: string
+    codingSystem: local
+
+  - fieldCode: RESULT_UNIT
+    fieldName: 结果单位
+    description: 检验结果单位
+    dataType: string
+    codingSystem: local
+    length: 20
+
+  - fieldCode: REFERENCE_RANGE
+    fieldName: 参考区间
+    description: 正常参考值范围
+    dataType: string
+    codingSystem: local
+    length: 50
+
+  - fieldCode: RESULT_FLAG
+    fieldName: 结果标志
+    description: 结果异常标志
+    dataType: code
+    codingSystem: local
+    enumValues:
+      - "N"
+      - "H"
+      - "L"
+      - "HH"
+      - "LL"
+
+  - fieldCode: REPORT_TIME
+    fieldName: 报告时间
+    description: 检验报告审核时间
+    dataType: date
+    codingSystem: intra
+
+  - fieldCode: REPORTER
+    fieldName: 报告人
+    description: 检验报告审核人
+    dataType: string
+    codingSystem: intra
+    length: 50
+
+# 系统字段映射
+systems:
+  - systemId: HIS
+    systemName: 医院信息系统
+    systemType: his
+    description: HIS 系统接口字段映射
+    fields:
+      - fieldName: patient_id
+        standardFieldCode: PATIENT_ID
+        description: HIS 患者ID
+        dataType: string
+
+      - fieldName: patient_name
+        standardFieldCode: PATIENT_NAME
+        description: HIS 患者姓名
+        dataType: string
+
+      - fieldName: cert_no
+        standardFieldCode: ID_CARD_NO
+        description: 身份证号
+        dataType: string
+
+      - fieldName: birth_date
+        standardFieldCode: BIRTH_DATE
+        description: 出生日期
+        dataType: date
+
+      - fieldName: sex
+        standardFieldCode: SEX
+        description: 性别
+        dataType: string
+
+      - fieldName: order_no
+        standardFieldCode: ORDER_ID
+        description: 申请单号
+        dataType: string
+
+      - fieldName: order_time
+        standardFieldCode: ORDER_TIME
+        description: 申请时间
+        dataType: string
+
+      - fieldName: sample_type
+        standardFieldCode: SPECIMEN_TYPE
+        description: 标本类型
+        dataType: string
+
+  - systemId: LIS
+    systemName: 检验信息系统
+    systemType: lis
+    description: LIS 系统接口字段映射
+    fields:
+      - fieldName: PID
+        standardFieldCode: PATIENT_ID
+        description: LIS 患者ID
+        dataType: string
+
+      - fieldName: PNAME
+        standardFieldCode: PATIENT_NAME
+        description: LIS 患者姓名
+        dataType: string
+
+      - fieldName: CERTID
+        standardFieldCode: ID_CARD_NO
+        description: 身份证号
+        dataType: string
+
+      - fieldName: DOB
+        standardFieldCode: BIRTH_DATE
+        description: 出生日期
+        dataType: string
+
+      - fieldName: SEX
+        standardFieldCode: SEX
+        description: 性别
+        dataType: string
+
+      - fieldName: ORDER_NO
+        standardFieldCode: ORDER_ID
+        description: 申请单号
+        dataType: string
+
+      - fieldName: ORDER_TIME
+        standardFieldCode: ORDER_TIME
+        description: 申请时间
+        dataType: string
+
+      - fieldName: SAMPLE_TYPE
+        standardFieldCode: SPECIMEN_TYPE
+        description: 标本类型
+        dataType: string
+
+      - fieldName: SAMPLE_NO
+        standardFieldCode: SPECIMEN_NO
+        description: 标本号
+        dataType: string
+
+      - fieldName: TEST_CODE
+        standardFieldCode: TEST_CODE
+        description: 检验项目代码
+        dataType: string
+
+      - fieldName: TEST_NAME
+        standardFieldCode: TEST_NAME
+        description: 检验项目名称
+        dataType: string
+
+      - fieldName: RESULT
+        standardFieldCode: RESULT_VALUE
+        description: 检验结果
+        dataType: string
+
+      - fieldName: UNIT
+        standardFieldCode: RESULT_UNIT
+        description: 结果单位
+        dataType: string
+
+      - fieldName: REF_RANGE
+        standardFieldCode: REFERENCE_RANGE
+        description: 参考区间
+        dataType: string
+
+      - fieldName: ABNORMAL
+        standardFieldCode: RESULT_FLAG
+        description: 异常标志
+        dataType: string
+
+      - fieldName: REPORT_TIME
+        standardFieldCode: REPORT_TIME
+        description: 报告时间
+        dataType: string
+
+      - fieldName: REPORTER
+        standardFieldCode: REPORTER
+        description: 报告人
+        dataType: string

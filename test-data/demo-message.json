@@ -1,0 +1,30 @@
+{
+  "messageId": "DEMO2025060700002",
+  "messageType": "DiagnosticReport",
+  "timestamp": "2025-06-07T12:00:00",
+  "patient": {
+    "patientId": "P12345678",
+    "patientName": "演示患者"
+  },
+  "orders": [
+    {
+      "orderId": "ORD001",
+      "orderCode": "CBC",
+      "orderName": "血常规检查"
+    }
+  ],
+  "results": [
+    {
+      "testCode": "WBC",
+      "testName": "白细胞计数",
+      "resultValue": "7.0",
+      "resultUnit": "10^9/L"
+    },
+    {
+      "testCode": "HGB",
+      "testName": "血红蛋白",
+      "resultValue": "150",
+      "resultUnit": "g/L"
+    }
+  ]
+}

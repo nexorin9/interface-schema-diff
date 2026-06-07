@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LisOrderMessage>
+  <MessageID>ORD2025060700001</MessageID>
+  <MessageTime>2025-06-07T10:30:00</MessageTime>
+  <Patient>
+    <PatientID>P12345678</PatientID>
+    <PatientName>张三</PatientName>
+    <Gender>男</Gender>
+    <DateOfBirth>1985-03-15</DateOfBirth>
+    <PhoneNumber>13800138000</PhoneNumber>
+    <Address>北京市朝阳区某街道某号</Address>
+  </Patient>
+  <Orders>
+    <Order>
+      <OrderID>ORD2025060700001</OrderID>
+      <OrderType>检验</OrderType>
+      <OrderCode>LIS001</OrderCode>
+      <OrderName>血常规检查</OrderName>
+      <OrderDatetime>2025-06-07T09:00:00</OrderDatetime>
+      <OrderingProvider>李医生</OrderingProvider>
+      <Department>内科</Department>
+      <SpecimenType>全血</SpecimenType>
+      <Priority>常规</Priority>
+    </Order>
+    <Order>
+      <OrderID>ORD2025060700002</OrderID>
+      <OrderType>检验</OrderType>
+      <OrderCode>LIS002</OrderCode>
+      <OrderName>尿常规检查</OrderName>
+      <OrderDatetime>2025-06-07T09:15:00</OrderDatetime>
+      <OrderingProvider>李医生</OrderingProvider>
+      <Department>内科</Department>
+      <SpecimenType>尿液</SpecimenType>
+      <Priority>常规</Priority>
+    </Order>
+  </Orders>
+</LisOrderMessage>

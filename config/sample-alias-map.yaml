@@ -1,0 +1,215 @@
+# 字段别名映射配置示例
+# 用于 HIS 与 LIS 系统接口字段别名对照
+# 支持精确匹配和模糊匹配
+
+version: "1.0.0"
+description: "HIS-LIS 接口字段别名映射配置"
+
+# 别名映射列表
+mappings:
+  # 患者信息字段映射
+  - id: alias-001
+    sourceFieldCode: patient_id
+    targetFieldCode: PID
+    standardFieldCode: PATIENT_ID
+    direction: bidirectional
+    confidence: 0.95
+    enabled: true
+    remark: "患者ID映射"
+
+  - id: alias-002
+    sourceFieldCode: patient_name
+    targetFieldCode: PNAME
+    standardFieldCode: PATIENT_NAME
+    direction: bidirectional
+    confidence: 0.95
+    enabled: true
+    remark: "患者姓名映射"
+
+  - id: alias-003
+    sourceFieldCode: cert_no
+    targetFieldCode: CERTID
+    standardFieldCode: ID_CARD_NO
+    direction: bidirectional
+    confidence: 0.9
+    enabled: true
+    remark: "身份证号映射"
+
+  - id: alias-004
+    sourceFieldCode: birth_date
+    targetFieldCode: DOB
+    standardFieldCode: BIRTH_DATE
+    direction: bidirectional
+    confidence: 0.9
+    enabled: true
+    remark: "出生日期映射"
+
+  - id: alias-005
+    sourceFieldCode: sex
+    targetFieldCode: SEX
+    standardFieldCode: SEX
+    direction: bidirectional
+    confidence: 0.98
+    enabled: true
+    remark: "性别映射"
+
+  # 检验申请信息字段映射
+  - id: alias-006
+    sourceFieldCode: order_no
+    targetFieldCode: ORDER_NO
+    standardFieldCode: ORDER_ID
+    direction: bidirectional
+    confidence: 0.95
+    enabled: true
+    remark: "申请单号映射"
+
+  - id: alias-007
+    sourceFieldCode: order_time
+    targetFieldCode: ORDER_TIME
+    standardFieldCode: ORDER_TIME
+    direction: bidirectional
+    confidence: 0.9
+    enabled: true
+    remark: "申请时间映射"
+
+  - id: alias-008
+    sourceFieldCode: sample_type
+    targetFieldCode: SAMPLE_TYPE
+    standardFieldCode: SPECIMEN_TYPE
+    direction: bidirectional
+    confidence: 0.95
+    enabled: true
+    remark: "标本类型映射"
+
+  - id: alias-009
+    sourceFieldCode: sample_no
+    targetFieldCode: SAMPLE_NO
+    standardFieldCode: SPECIMEN_NO
+    direction: bidirectional
+    confidence: 0.95
+    enabled: true
+    remark: "标本号映射"
+
+  # 检验结果信息字段映射
+  - id: alias-010
+    sourceFieldCode: test_code
+    targetFieldCode: TEST_CODE
+    standardFieldCode: TEST_CODE
+    direction: bidirectional
+    confidence: 0.95
+    enabled: true
+    remark: "检验项目代码映射"
+
+  - id: alias-011
+    sourceFieldCode: test_name
+    targetFieldCode: TEST_NAME
+    standardFieldCode: TEST_NAME
+    direction: bidirectional
+    confidence: 0.9
+    enabled: true
+    remark: "检验项目名称映射"
+
+  - id: alias-012
+    sourceFieldCode: result_value
+    targetFieldCode: RESULT
+    standardFieldCode: RESULT_VALUE
+    direction: bidirectional
+    confidence: 0.9
+    enabled: true
+    remark: "检验结果值映射"
+
+  - id: alias-013
+    sourceFieldCode: result_unit
+    targetFieldCode: UNIT
+    standardFieldCode: RESULT_UNIT
+    direction: bidirectional
+    confidence: 0.9
+    enabled: true
+    remark: "结果单位映射"
+
+  - id: alias-014
+    sourceFieldCode: ref_range
+    targetFieldCode: REF_RANGE
+    standardFieldCode: REFERENCE_RANGE
+    direction: bidirectional
+    confidence: 0.9
+    enabled: true
+    remark: "参考范围映射"
+
+  - id: alias-015
+    sourceFieldCode: abnormal_flag
+    targetFieldCode: ABNORMAL
+    standardFieldCode: RESULT_FLAG
+    direction: bidirectional
+    confidence: 0.95
+    enabled: true
+    remark: "异常标志映射"
+
+  - id: alias-016
+    sourceFieldCode: report_time
+    targetFieldCode: REPORT_TIME
+    standardFieldCode: REPORT_TIME
+    direction: bidirectional
+    confidence: 0.9
+    enabled: true
+    remark: "报告时间映射"
+
+  - id: alias-017
+    sourceFieldCode: reporter
+    targetFieldCode: REPORTER
+    standardFieldCode: REPORTER
+    direction: bidirectional
+    confidence: 0.9
+    enabled: true
+    remark: "报告人映射"
+
+# 系统别名分组
+systemGroups:
+  - systemId: HIS
+    systemName: 医院信息系统
+    aliases:
+      - patient_id
+      - patient_name
+      - cert_no
+      - birth_date
+      - sex
+      - order_no
+      - order_time
+      - sample_type
+      - sample_no
+      - test_code
+      - test_name
+      - result_value
+      - result_unit
+      - ref_range
+      - abnormal_flag
+      - report_time
+      - reporter
+
+  - systemId: LIS
+    systemName: 检验信息系统
+    aliases:
+      - PID
+      - PNAME
+      - CERTID
+      - DOB
+      - SEX
+      - ORDER_NO
+      - ORDER_TIME
+      - SAMPLE_TYPE
+      - SAMPLE_NO
+      - TEST_CODE
+      - TEST_NAME
+      - RESULT
+      - UNIT
+      - REF_RANGE
+      - ABNORMAL
+      - REPORT_TIME
+      - REPORTER
+
+# 元数据
+metadata:
+  createdAt: "2026-01-01"
+  updatedAt: "2026-06-08"
+  author: "信息科"
+  totalMappings: 17

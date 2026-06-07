@@ -1,0 +1,71 @@
+{
+  "metadata": {
+    "generatedAt": "2026-06-07T18:34:30.264Z",
+    "systemA": "HIS",
+    "systemB": "LIS",
+    "totalDiffs": 2,
+    "systemAFieldCount": 50,
+    "systemBFieldCount": 48,
+    "timestamp": "2026-06-07T18:34:30.230Z"
+  },
+  "summary": {
+    "byType": {
+      "编码差异": 0,
+      "字段缺失": 0,
+      "字段多余": 0,
+      "映射歧义": 0,
+      "值域差异": 0,
+      "类型差异": 0
+    },
+    "byConfidence": {
+      "高": 0,
+      "中": 0,
+      "低": 0
+    },
+    "highConfidenceCount": 1,
+    "mediumConfidenceCount": 1,
+    "lowConfidenceCount": 0
+  },
+  "diffs": [
+    {
+      "id": "diff-1",
+      "diffType": "same-field-different-code",
+      "diffTypeLabel": "编码差异",
+      "confidence": "high",
+      "confidenceLabel": "高",
+      "systemAFieldCode": "patient_id",
+      "systemBFieldCode": "patientid",
+      "systemAOriginalField": "PID.3.1",
+      "systemBOriginalField": "PatientID",
+      "systemACoding": "院内编码",
+      "systemBCoding": "本地/厂商编码",
+      "systemAValue": "P12345",
+      "systemBValue": "P12345",
+      "description": "患者ID编码不一致",
+      "reason": "不同系统使用不同的患者ID编码体系",
+      "suggestedAction": "检查双方系统的患者ID映射表",
+      "systemAId": "HIS",
+      "systemBId": "LIS"
+    },
+    {
+      "id": "diff-2",
+      "diffType": "missing-in-system",
+      "diffTypeLabel": "字段缺失",
+      "confidence": "medium",
+      "confidenceLabel": "中",
+      "systemAFieldCode": "order_id",
+      "systemBFieldCode": "",
+      "systemAOriginalField": "ORC.2.1",
+      "systemBOriginalField": "",
+      "systemACoding": "院内编码",
+      "systemBCoding": "未知编码",
+      "systemAValue": "ORD9876",
+      "systemBValue": "",
+      "description": "LIS中缺少检验单号字段",
+      "reason": "LIS系统未接收该字段",
+      "suggestedAction": "检查接口配置是否包含order_id字段",
+      "systemAId": "HIS",
+      "systemBId": "LIS"
+    }
+  ]
+}
